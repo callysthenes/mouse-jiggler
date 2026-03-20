@@ -1,5 +1,9 @@
 # Mouse Jiggler
 
+![Homer Simpson Drinking Bird](homer_bird.gif)
+
+> *Inspired by Homer Simpson's ingenious solution at the Springfield Nuclear Power Plant*
+
 A lightweight Windows utility to keep your screen awake by moving your mouse in small circles every 10 seconds.
 
 ## Features
