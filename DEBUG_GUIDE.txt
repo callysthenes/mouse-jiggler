@@ -1,0 +1,65 @@
+MOUSE JIGGLER - DEBUG GUIDE
+============================
+
+If the exe isn't working, try these steps in order:
+
+STEP 1: Test if Python works at all
+------------------------------------
+Copy test_mouse.py to Windows and run:
+python test_mouse.py
+
+You should see your mouse move in a square. If this works,
+Python and mouse control are working fine.
+
+STEP 2: Run the debug version
+------------------------------
+Copy mouse_jiggler_native_debug.py and build_debug.bat to Windows
+Run: build_debug.bat
+
+This creates MouseJigglerDebug.exe with a console window.
+Run it and you'll see:
+- "Mouse Jiggler Starting..."
+- Position coordinates
+- "Circle completed!" every 10 seconds
+
+If you see errors, this will show what's wrong.
+
+STEP 3: Check Task Manager
+---------------------------
+Sometimes the program IS running but you just can't see it.
+Open Task Manager (Ctrl+Shift+Esc) and look for:
+- MouseJiggler.exe
+- python.exe (if running from .py file)
+
+STEP 4: Common issues and fixes
+--------------------------------
+
+ISSUE: "Module not found" error
+FIX: Install pyinstaller: pip install pyinstaller
+
+ISSUE: Exe opens and closes immediately
+FIX: Use the debug version to see the error
+
+ISSUE: Mouse doesn't move
+FIX: Check if another program is controlling the mouse,
+     or if accessibility settings are blocking it
+
+ISSUE: Nothing happens at all
+FIX: Run as Administrator - right-click > Run as admin
+
+STEP 5: Build a better version
+-------------------------------
+Once debug version works, build the silent version:
+
+pyinstaller --onefile --noconsole mouse_jiggler_v2.py
+
+The v2 version has better error handling and is more reliable.
+
+QUICK TEST - Run directly from Python
+-------------------------------------
+Don't even compile yet - just test the Python script:
+
+python mouse_jiggler_native_debug.py
+
+Watch your mouse - it should move in a small circle every 10 seconds.
+If this works, the issue is with PyInstaller, not the code.
